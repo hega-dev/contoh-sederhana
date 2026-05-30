@@ -1,0 +1,71 @@
+<html>
+  <head>
+    <title>Uang Kas</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+
+      .header {
+        background-color: aqua;
+        padding: 32px;
+        text-align: center;
+      }
+
+      .title {
+        font-size: 32px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="title">UANG KAS</div>
+    </div>
+    <div class="content">
+      <div class="inputan">
+        <input type="text" class="nama" id="nama" placeholder="Nama" />
+        <input type="number" class="harga" id="harga" placeholder="Harga" />
+        <button onclick="tambah()">Masukan</button>
+      </div>
+      <div class="data" id="data"></div>
+      <div class="total" id="total"></div>
+    </div>
+  </body>
+  <script>
+    const data = [];
+
+    function tambah() {
+      const name = document.getElementById("nama").value;
+      const harga = document.getElementById("harga").value;
+
+      data.push({
+        name: name,
+        harga: Number(harga),
+      });
+
+      tampilkanData();
+    }
+
+    function tampilkanData() {
+      const dataDiv = document.getElementById("data");
+      dataDiv.innerHTML = "";
+
+      data.forEach((item) => {
+        const itemDiv = document.createElement("div");
+        itemDiv.textContent = `${item.name}: Rp ${item.harga.toLocaleString()}`;
+        dataDiv.appendChild(itemDiv);
+      });
+
+      let total = 0;
+      data.forEach((item) => {
+        total += item.harga;
+      });
+      const totalDiv = document.getElementById("total");
+      totalDiv.textContent = `Total: Rp ${total.toLocaleString()}`;
+    }
+
+    tampilkanData();
+  </script>
+</html>
